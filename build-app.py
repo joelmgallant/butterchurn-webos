@@ -28,7 +28,7 @@ APP_INFO = {
     'main': 'index.html',
     'title': 'Butterchurn',
     'icon': 'icon.png',
-    'defaultWindowType': 'overlay',
+    'defaultWindowType': 'floating',
 }
 
 
