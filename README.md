@@ -47,6 +47,7 @@ a web screen saver cannot sit beside QML ones on this TV.
     node test/test-pcm-levels.js
     node test/test-preset-guard.js
     node test/test-audio-bridge.js
+    node test/test-lifecycle-report.js
     node test/local-smoke.js    # then open http://127.0.0.1:8098/ (after build-app.py)
 
 On the TV: `curl -s http://127.0.0.1:8097/status`; the bridge's log is

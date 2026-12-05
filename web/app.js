@@ -39,12 +39,36 @@
     notice.style.display = 'block';
   }
 
-  function postStatus(extra) {
+  // keepalive lets a report sent just before window.close() still arrive;
+  // without it the closing page cancels the request.
+  function postStatus(extra, keepalive) {
     var body = JSON.stringify(Object.assign({}, report, extra || {}));
     // text/plain keeps it a simple request, with no CORS preflight.
-    fetch(BRIDGE + '/status', { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' } })
-      .catch(function () {});
+    fetch(BRIDGE + '/status', {
+      method: 'POST',
+      body: body,
+      headers: { 'Content-Type': 'text/plain' },
+      keepalive: Boolean(keepalive)
+    }).catch(function () {});
   }
+
+  // Lifecycle reports stay small (no preset lists), so several sent while the
+  // page is torn down all fit in keepalive's in-flight budget.
+  function postLifecycle(event) {
+    fetch(BRIDGE + '/status', {
+      method: 'POST',
+      body: JSON.stringify(Object.assign({ preset: report.preset, stream: report.stream }, event)),
+      headers: { 'Content-Type': 'text/plain' },
+      keepalive: true
+    }).catch(function () {});
+  }
+  LifecycleReport.install({
+    window: window,
+    document: document,
+    canvas: canvas,
+    now: function () { return performance.now(); },
+    send: postLifecycle
+  });
 
   function listen() {
     report.stream = 'connecting';
@@ -190,7 +214,7 @@
     document.addEventListener('keydown', function (event) {
       if (event.keyCode === KEY_CURSOR_HIDE) return;
       event.preventDefault();
-      postStatus({ closedByKey: event.keyCode });
+      postStatus({ closedByKey: event.keyCode, closedByKeyName: event.key }, true);
       window.close();
     });
   }
