@@ -29,6 +29,12 @@ APP_INFO = {
     'title': 'Butterchurn',
     'icon': 'icon.png',
     'defaultWindowType': 'floating',
+    # The launch splash only closes when the app shows a fullscreen window,
+    # which a floating one never does, so it covered the visualizer for its
+    # whole 120 s timeout. Floating apps can get a launch spinner instead,
+    # with the same timeout.
+    'noSplashOnLaunch': True,
+    'spinnerOnLaunch': False,
 }
 
 

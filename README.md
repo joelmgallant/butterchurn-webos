@@ -20,7 +20,9 @@ rooted LG G2 (webOS 7.3.1), drawn over an HDMI input and reacting to its audio.
   with `defaultWindowType: floating`, so it draws over the input while the input
   stays in front and keeps playing. (Not `overlay`: LG's compositor closes an
   overlay window by itself about two minutes in, logged on the Luna bus as
-  `killApp` with reason `windowPolicy`.) Any key closes it. Launch params:
+  `killApp` with reason `windowPolicy`.) It sets `noSplashOnLaunch`, since LG's
+  launch splash waits for a fullscreen window and would cover the visualizer
+  for its full 120 s timeout. Any key closes it. Launch params:
   `{"width": N}` sets the render width (1280 by default); `{"mesh": N}` the
   warp mesh width (32, so 32x24; butterchurn's own default is 48x36, and the
   per-vertex equations run in JS once per mesh point per frame);
